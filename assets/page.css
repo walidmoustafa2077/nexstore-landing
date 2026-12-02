@@ -1,0 +1,375 @@
+/* ============================================================================
+   NexStore landing · page layer · "ledger"
+   The kit (system.css, cards.css, motion.css, layout.css) does the structure.
+   This file dresses the ledger parts: paper ground, hairline rules, mono
+   supertitles and flat screenshot plates. Tokens come from <head>.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- language */
+html[lang="ar"] .en { display: none !important; }
+html[lang="en"] .ar { display: none !important; }
+html[dir="rtl"] .m-arrow { transform: scaleX(-1); }
+html[dir="rtl"] .link::after { content: "←"; }
+html[dir="rtl"] .chev { transform: scaleX(-1); }
+
+.nx-lang {
+  min-height: 44px; min-width: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: transparent; color: var(--ink);
+  font: 500 12px/1 var(--font-mono); letter-spacing: .1em;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.nx-lang:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); border-color: var(--ink); }
+
+/* ---------------------------------------------------------------- supertitle
+   Set like a ledger column head: mono, small caps, one hairline rule. */
+.nx-super {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 var(--s-4);
+  font: 400 10.5px/1.2 var(--font-mono);
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted);
+}
+.nx-super::before {
+  content: ""; flex: none;
+  width: 28px; height: 1px;
+  background: currentColor; opacity: .55;
+}
+html[lang="ar"] .nx-super {
+  font: 600 12px/1.3 var(--font-text);
+  letter-spacing: 0;
+}
+.section-head > .nx-super { margin-bottom: 0; }
+
+/* ---------------------------------------------------------------- the page
+   Paper, ink and hairline. Every section is ruled off from the one above. */
+main > .section { border-top: 1px solid var(--rule); }
+
+/* ---------------------------------------------------------------- plates
+   One flat frame family: a hairline ring, no shadow, the shot edge to edge.
+   A plate is a window on the real product, never a card with furniture. */
+.nx-plate {
+  display: flex; flex-direction: column;
+  min-width: 0; min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0;
+  overflow: hidden;
+}
+.nx-plate--film { padding: 6px; }
+
+.nx-chrome {
+  display: flex; align-items: center; gap: 10px;
+  flex: none;
+  padding: 9px 11px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  font: 400 11px/1 var(--font-mono);
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.nx-chrome__dots { display: flex; gap: 4px; flex: none; }
+.nx-chrome__dots i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: color-mix(in oklab, var(--ink) 20%, transparent);
+}
+.nx-chrome__url {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 3px 8px; border-radius: 2px;
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+
+.nx-media {
+  position: relative;
+  flex: 0 0 auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eceae4;
+}
+.nx-media > img,
+.nx-media > video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top center;
+  display: block;
+}
+/* the film keeps the recording's own 16:10 frame, so nothing is letterboxed */
+.nx-media--film { aspect-ratio: 16 / 10; }
+.nx-media--film > video { object-fit: cover; background: #0b1e36; }
+
+/* the hero window: cut by the art's own edge on the leading side */
+.hero__art > .nx-plate--hero { bottom: auto; height: auto; }
+
+/* the second plate in the hero collage: the storefront, over the corner */
+.hero__art > .nx-plate--teaser {
+  bottom: var(--s-6); inset-inline-start: var(--s-6);
+  width: 268px; z-index: 3;
+  box-shadow: 0 18px 40px -28px rgb(12 26 43 / .5);
+}
+
+/* splits: one screen, text on one side and the shot on the other, centred */
+.nx-split { align-items: start; row-gap: var(--s-6); }
+/* when the four capabilities sit in the text column, they start a little under the lead */
+.nx-split .nx-points { margin-top: var(--s-5); }
+
+/* the two columns share row one: the plate never falls under the text */
+@media (min-width: 1024px) {
+  .nx-split > .nx-plate,
+  .nx-books > .nx-plate { grid-row: 1; }
+}
+
+/* ---------------------------------------------------------------- hero */
+.hero__art { background: var(--paper-2); }
+html[dir="rtl"] .hero__art { background: var(--paper-2); }
+.hero__proof {
+  font: 400 12.5px/1.5 var(--font-mono);
+  letter-spacing: .02em;
+  color: var(--muted);
+  max-width: 42ch;
+}
+html[lang="ar"] .hero__proof { font: 400 14px/1.6 var(--font-text); letter-spacing: 0; }
+
+/* ---------------------------------------------------------------- points
+   The things a screen of the till does, set as ruled ledger rows. */
+.nx-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.nx-points > li {
+  border-top: 1px solid var(--rule);
+  padding-block: 20px 18px;
+}
+.nx-points > li:last-child { border-bottom: 1px solid var(--rule); }
+.nx-points h3 {
+  margin: 0 0 6px;
+  font-size: 19px; font-weight: 600; line-height: 1.25;
+  letter-spacing: -.012em;
+}
+.nx-points p { margin: 0; max-width: 44ch; font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+/* the online-store screen: the lead, then ruled lines */
+.nx-lede { display: grid; gap: var(--s-5); align-content: center; }
+.nx-inline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.nx-inline > li {
+  display: flex; gap: 12px; align-items: baseline;
+  padding: 13px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 15px; line-height: 1.5; color: var(--ink);
+}
+.nx-inline > li:last-child { border-bottom: 1px solid var(--rule); }
+.nx-inline > li::before {
+  content: ""; flex: none;
+  width: 5px; height: 5px;
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ---------------------------------------------------------------- the film */
+.nx-film__btn {
+  position: absolute; inset-block-end: 12px; inset-inline-end: 12px;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: rgb(6 18 33 / .62); color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.nx-film__btn:hover { background: rgb(6 18 33 / .84); }
+.nx-film__btn:active { transform: scale(.94); }
+.nx-film__btn svg { width: 13px; height: 13px; fill: currentColor; }
+.nx-film__btn[aria-pressed="true"] svg path { d: path("M3 2.2l7 3.8-7 3.8z"); }
+
+/* ---------------------------------------------------------------- the books */
+.nx-books { align-items: start; }
+.nx-books__text { display: grid; gap: var(--s-4); align-content: center; }
+.nx-books__text p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--inv-muted); }
+.nx-books__text .link { justify-self: start; }
+
+/* ---------------------------------------------------------------- the statement */
+#one .wrap { justify-content: center; }
+.mo-wh__text { max-width: 26ch; }
+#one .t-label { margin-bottom: var(--s-6); }
+
+/* ---------------------------------------------------------------- the steps */
+.nx-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); align-content: start; }
+.nx-step {
+  display: grid; gap: 10px; align-content: start;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.nx-step .t-label { color: var(--muted); margin: 0; font-family: var(--font-mono); letter-spacing: .12em; }
+html[lang="ar"] .nx-step .t-label { font-family: var(--font-text); letter-spacing: 0; font-weight: 600; }
+.nx-step h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
+.nx-step p:last-child { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 40ch; }
+.nx-steps--col { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); margin-top: var(--s-6); }
+
+/* ---------------------------------------------------------------- faq
+   Two columns at desk size, so all five answers can stand open inside one
+   screen (the gate reads them open). */
+.nx-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 0;
+  align-content: start;
+}
+.nx-faq details { border-top: 1px solid var(--rule); padding-block: 2px 6px; }
+.nx-faq details:last-child { grid-column: 1 / -1; }
+.nx-faq details summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  min-height: 52px;
+  padding-block: 10px;
+  pointer-events: auto; cursor: pointer;
+  font-size: 17px; font-weight: 600; letter-spacing: -.01em;
+}
+.nx-faq details summary::-webkit-details-marker { display: none; }
+.nx-faq details summary::after {
+  content: "+"; flex: none;
+  font: 400 20px/1 var(--font-mono); color: var(--muted);
+  transition: transform var(--dur) var(--ease);
+}
+.nx-faq details[open] summary::after { content: "–"; }
+.nx-faq details p { margin: 0 0 10px; max-width: 52ch; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+/* ---------------------------------------------------------------- footer */
+.nx-note-legal { font-size: 12.5px; line-height: 1.45; color: var(--muted); max-width: 52ch; }
+.nx-legal-links { display: flex; flex-wrap: wrap; gap: 4px var(--s-5); }
+.nx-legal-links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+.nx-legal-links a:hover { color: var(--action); border-color: currentColor; }
+.menu-card .panel { position: relative; overflow: hidden; border-radius: 2px; }
+.menu-card .panel .frame__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: top center;
+}
+
+/* ---------------------------------------------------------------- document pages
+   Privacy and terms read as one column of ruled sections, on the same paper,
+   with the same supertitle and the same right and left edge as the landing page. */
+.nx-doc { padding-block: calc(var(--padt) + var(--nav)) var(--section); }
+.nx-doc > .wrap { max-width: 820px; }
+.nx-doc h1 {
+  margin: 0 0 var(--s-5);
+  font: var(--display-weight) clamp(34px, 4.4vw, 58px)/1.1 var(--font-display);
+  letter-spacing: var(--display-tracking-xl);
+}
+.nx-doc__lead { font-size: var(--t-lead); line-height: 1.65; color: var(--muted); }
+.nx-stamp {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: var(--s-5);
+  font: 400 11.5px/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted);
+}
+html[lang="ar"] .nx-stamp { font: 600 12.5px/1.5 var(--font-text); letter-spacing: 0; }
+.nx-prose { margin-top: var(--s-7); border-top: 1px solid var(--rule); }
+.nx-prose > section { padding-block: var(--s-6); border-bottom: 1px solid var(--rule); }
+.nx-prose > section:last-child { border-bottom: 0; }
+.nx-prose h2 {
+  margin: 0 0 var(--s-3);
+  font: 600 clamp(19px, 1.6vw, 22px)/1.35 var(--font-display);
+  letter-spacing: var(--display-tracking);
+}
+.nx-prose p, .nx-prose li { font-size: var(--t-body); line-height: 1.75; color: var(--muted); }
+.nx-prose p + p { margin-top: var(--s-3); }
+.nx-prose ul { display: grid; gap: var(--s-2); margin-top: var(--s-4); padding-inline-start: 20px; }
+.nx-prose li { line-height: 1.65; }
+.nx-prose li::marker { color: var(--accent); }
+.nx-prose__cta { display: grid; justify-items: start; gap: var(--s-3); }
+.nx-prose__cta p { margin: 0; }
+.nx-prose__cta .btn { margin-top: var(--s-3); }
+
+/* ---------------------------------------------------------------- tablets */
+@media (max-width: 1279px) {
+  .nx-split { row-gap: var(--s-7); }
+  /* a tablet column is short: the plate grows toward 4:3 so it carries the screen
+     (the film keeps the 16:10 box its recording was made in) */
+  .nx-media:not(.nx-media--film) { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 1023px) {
+  .nx-points > li { padding-block: 16px 14px; }
+  .nx-steps { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .nx-step { grid-template-columns: minmax(0, 1fr); }
+  /* the hero art becomes a plain box: the window sits in it, the teaser waits for a desktop */
+  .hero__art { height: auto; min-height: 0; padding: var(--s-5); }
+  .hero__art > .ly-piece--main { position: static; left: auto; right: auto; top: auto; width: 100%; }
+  .hero__art > .ly-piece--note { display: none; }
+  .nx-faq { grid-template-columns: minmax(0, 1fr); }
+  .nx-faq details:last-child { grid-column: auto; }
+}
+
+/* ---------------------------------------------------------------- phones */
+@media (max-width: 639px) {
+  .nx-plate { border-radius: 2px; }
+  .nx-chrome { padding: 7px 9px; font-size: 10px; }
+  .nx-points h3 { font-size: 17px; }
+  .nx-step h3 { font-size: 18px; }
+  .nx-faq details summary { font-size: 16px; }
+  .nx-note-legal { font-size: 12px; }
+  /* a section grows with what it holds on a phone: nothing may be squeezed
+     into the next section by a flex basis of zero */
+  main .wrap > .fill { flex: 1 0 auto; min-height: auto; }
+  .nx-doc h1 { font-size: clamp(30px, 8vw, 40px); }
+}
+
+/* ---------------------------------------------------------------- fit pass
+   The closing brand word shrinks so it never overflows the last screen; the
+   statement fills its screen at display size; tall sections own two screens
+   on a phone so nothing paints over the next one. */
+.close__word { font-size: clamp(52px, 7.6vw, 112px); line-height: 1.15; letter-spacing: -.03em; margin-block: var(--s-6) 0; }
+#one .mo-wh__text { font-size: clamp(30px, 3.5vw, 52px); line-height: 1.28; max-width: 28ch; }
+#one .wrap { min-height: 0; }
+@media (max-width: 1279px) { .close__word { font-size: clamp(52px, 10vw, 104px); } }
+@media (max-width: 639px) {
+  #works, #faq { --hm: 2; }
+  #till, #system, #books { --hm: 2; }
+  .close__word { font-size: clamp(44px, 15vw, 76px); }
+  #one .mo-wh__text { font-size: clamp(26px, 8vw, 36px); }
+}
+
+/* ---------------------------------------------------------------- density pass
+   The screen is the unit: the section takes back the air that was padding, the
+   plate fills its column down to the content box, and the statement is set big
+   enough to hold the screen it owns. */
+main > .section { --padt: 72px; --padb: 36px; }
+
+@media (min-width: 1024px) {
+  /* the plate keeps its own 4:3 frame: a screenshot is never cropped to fill a column */
+  .nx-split > .nx-plate,
+  .nx-books > .nx-plate { height: auto; }
+  /* a split's two columns share one top line, the way a ledger page does */
+  .nx-split, .nx-books { align-items: start; }
+}
+
+#one .mo-wh__text { font-size: clamp(36px, 5.2vw, 76px); line-height: 1.2; max-width: 18ch; }
+#one .wrap { justify-content: center; }
+
+.nx-faq { align-content: stretch; }
+.nx-faq details { display: flex; flex-direction: column; padding-block: 8px 12px; }
+.nx-faq details summary { min-height: 60px; }
+
+/* the day's figures, read off the screen beside them: a small ledger under the
+   paragraph so the column holds its screen */
+.nx-figures { display: grid; margin: var(--s-3) 0 0; }
+.nx-figures > div {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: var(--s-4); padding-block: 10px;
+  border-top: 1px solid rgb(255 255 255 / .16);
+}
+.nx-figures > div:last-child { border-bottom: 1px solid rgb(255 255 255 / .16); }
+.nx-figures dt { margin: 0; font: 400 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--p-inv-muted); }
+.nx-figures dd { margin: 0; font: 500 16px/1 var(--font-mono); color: var(--p-inv-ink); font-variant-numeric: tabular-nums; }
+html[lang="ar"] .nx-figures dt { font: 600 14px/1.3 var(--font-text); letter-spacing: 0; text-transform: none; }
+
+/* the last row of the footer: copyright, the two legal pages and the note sit on
+   one baseline, each on its own column of the same wrap */
+.footer__legal {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: var(--s-4) var(--s-6);
+  align-items: baseline;
+}
+@media (max-width: 767px) {
+  .footer__legal { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}

@@ -1,0 +1,11 @@
+# working files, not part of the site
+.taste-skill/
+scripts/
+shots/
+
+# source captures: the page uses the .webp versions
+assets/img/app/*.png
+
+# os / editor
+.DS_Store
+Thumbs.db
