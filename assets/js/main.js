@@ -102,6 +102,7 @@ function applyLang(lang) {
 
   if (film) filmLabel(film.paused);
   if (tour) showChapter(tourIndex);
+  if (screens) showScreen(screenIndex);
 
   try {
     localStorage.setItem(STORE_KEY, lang);
@@ -170,6 +171,37 @@ if (tour) {
     }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
     chapters.forEach((el) => io.observe(el));
   }
+}
+
+/* the screens: one big stage and three tabs. The shot and the url follow the
+   tab the reader picks; without a script the first screen stays up. */
+const screens = document.querySelector("[data-screens]");
+let screenIndex = 0;
+
+function showScreen(index) {
+  if (!screens) return;
+  const tabs = screens.querySelectorAll("[data-tab]");
+  const shots = screens.querySelectorAll("[data-shot]");
+  const url = screens.querySelector("[data-screen-url]");
+  const tab = tabs[index];
+  if (!tab) return;
+  screenIndex = index;
+  tabs.forEach((el, i) => {
+    el.classList.toggle("is-on", i === index);
+    el.setAttribute("aria-pressed", i === index ? "true" : "false");
+  });
+  shots.forEach((el) => el.classList.toggle("is-on", Number(el.dataset.shot) === index));
+  if (url) {
+    const lang = root.lang === "en" ? "en" : "ar";
+    url.textContent = tab.getAttribute("data-url-" + lang) || "nexstore.app";
+  }
+}
+
+if (screens) {
+  screens.querySelectorAll("[data-tab]").forEach((tab, i) => {
+    tab.addEventListener("click", () => showScreen(i));
+  });
+  showScreen(0);
 }
 
 applyLang(readLang());

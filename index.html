@@ -133,54 +133,56 @@ html[lang="ar"] {
   </section>
 
   <!-- 2 · THE SCREENS · the three surfaces of the system, side by side -->
-  <section class="section nx-screens" id="screens" aria-labelledby="screens-h">
+  <section class="section nx-screens" id="screens" aria-labelledby="screens-h" data-screens>
     <div class="wrap">
-      <div class="nx-head">
-        <div>
-          <p class="nx-super"><span class="ar">الشاشات</span><span class="en" lang="en">The screens</span></p>
-          <h2 id="screens-h"><span class="ar">ثلاث شاشات، نظام واحد</span><span class="en" lang="en">Three screens, one system</span></h2>
+      <div class="nx-screens__layout fill">
+        <div class="nx-screens__side">
+          <div class="nx-head">
+            <div>
+              <p class="nx-super"><span class="ar">الشاشات</span><span class="en" lang="en">The screens</span></p>
+              <h2 id="screens-h"><span class="ar">ثلاث شاشات، نظام واحد</span><span class="en" lang="en">Three screens, one system</span></h2>
+            </div>
+            <p class="nx-head__note"><span class="ar">كل الشاشات دي من متجر تجريبي شغّال، مش رسومات.</span><span class="en" lang="en">Every screen here is a running demo store, not a mock-up.</span></p>
+          </div>
+
+          <div class="nx-screens__tabs" role="group" aria-label="اختر الشاشة · Choose a screen">
+            <button class="nx-tab is-on" type="button" data-tab aria-pressed="true" data-url-ar="nexstore.app/terminal/pos-cashier" data-url-en="nexstore.app/terminal/pos-cashier">
+              <span class="nx-tab__no">01</span>
+              <span class="nx-tab__text">
+                <span class="nx-tab__title"><span class="ar">الكاشير</span><span class="en" lang="en">The till</span></span>
+                <span class="nx-tab__desc"><span class="ar">بحث بالباركود، خصم بضغطة، والطباعة على طول. كل دفعة في الوردية وتقرير اليوم.</span><span class="en" lang="en">Barcode search, a one-press discount, print right away. Every payment lands in the shift and the day's report.</span></span>
+              </span>
+            </button>
+            <button class="nx-tab" type="button" data-tab aria-pressed="false" data-url-ar="nexstore.app" data-url-en="nexstore.app">
+              <span class="nx-tab__no">02</span>
+              <span class="nx-tab__text">
+                <span class="nx-tab__title"><span class="ar">المتجر أونلاين</span><span class="en" lang="en">The online store</span></span>
+                <span class="nx-tab__desc"><span class="ar">نفس الأصناف، نفس الأسعار، نفس المخزون. العميل بيشتري، والطلب بيوصل للكاشير.</span><span class="en" lang="en">The same items, prices and stock. A customer buys, and the order reaches the till.</span></span>
+              </span>
+            </button>
+            <button class="nx-tab" type="button" data-tab aria-pressed="false" data-url-ar="nexstore.app/terminal/backoffice/products" data-url-en="nexstore.app/terminal/backoffice/products">
+              <span class="nx-tab__no">03</span>
+              <span class="nx-tab__text">
+                <span class="nx-tab__title"><span class="ar">المخزون</span><span class="en" lang="en">Stock</span></span>
+                <span class="nx-tab__desc"><span class="ar">الكمية بتتخصم مع البيعة وترجع مع المرتجع، والأصناف اللي تحت الحد الأدنى بتظهر قبل ما تخلص.</span><span class="en" lang="en">The quantity comes off with a sale and back with a return, and low items show up before they run out.</span></span>
+              </span>
+            </button>
+          </div>
         </div>
-        <p class="nx-head__note"><span class="ar">كل الشاشات دي من متجر تجريبي شغّال، مش رسومات.</span><span class="en" lang="en">Every screen here is a running demo store, not a mock-up.</span></p>
-      </div>
 
-      <div class="nx-screens__grid fill">
-        <figure class="nx-plate" id="counter">
-          <div class="nx-chrome"><span class="nx-chrome__dots"><i></i><i></i><i></i></span><span class="nx-chrome__url" dir="ltr">nexstore.app/terminal/pos-cashier</span></div>
-          <div class="nx-media">
-            <img class="ar" src="assets/img/app/pos-ar.webp" alt="شاشة الكاشير: سلة فيها ثلاثة أصناف وإجمالي 28,049 ج.م." width="1600" height="1200" loading="lazy" decoding="async">
-            <img class="en" lang="en" src="assets/img/app/pos-en.webp" alt="The till: a three-item cart totalling 28,049 EGP." width="1600" height="1200" loading="lazy" decoding="async">
+        <figure class="nx-plate nx-screen-stage" aria-hidden="true">
+          <div class="nx-chrome">
+            <span class="nx-chrome__dots"><i></i><i></i><i></i></span>
+            <span class="nx-chrome__url" dir="ltr" data-screen-url>nexstore.app/terminal/pos-cashier</span>
           </div>
-          <figcaption class="nx-cap">
-            <p class="nx-cap__no">01</p>
-            <h3><span class="ar">الكاشير</span><span class="en" lang="en">The till</span></h3>
-            <p><span class="ar">بحث بالباركود، خصم بضغطة، والطباعة على طول. كل دفعة في الوردية وتقرير اليوم.</span><span class="en" lang="en">Barcode search, a one-press discount, print right away. Every payment lands in the shift and the day's report.</span></p>
-          </figcaption>
-        </figure>
-
-        <figure class="nx-plate" id="store">
-          <div class="nx-chrome"><span class="nx-chrome__dots"><i></i><i></i><i></i></span><span class="nx-chrome__url" dir="ltr">nexstore.app</span></div>
           <div class="nx-media">
-            <img class="ar" src="assets/img/app/store-home-ar.webp" alt="المتجر أونلاين: منتج في المقدمة بسعره وقائمة الأقسام." width="1600" height="1200" loading="lazy" decoding="async">
-            <img class="en" lang="en" src="assets/img/app/store-home-en.webp" alt="The online store: a featured product with its price and the category list." width="1600" height="1200" loading="lazy" decoding="async">
+            <img class="ar" data-shot="0" src="assets/img/app/pos-ar.webp" alt="" width="1600" height="1200" decoding="async">
+            <img class="en" lang="en" data-shot="0" src="assets/img/app/pos-en.webp" alt="" width="1600" height="1200" decoding="async">
+            <img class="ar" data-shot="1" src="assets/img/app/store-home-ar.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+            <img class="en" lang="en" data-shot="1" src="assets/img/app/store-home-en.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+            <img class="ar" data-shot="2" src="assets/img/app/products-ar.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+            <img class="en" lang="en" data-shot="2" src="assets/img/app/products-en.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
           </div>
-          <figcaption class="nx-cap">
-            <p class="nx-cap__no">02</p>
-            <h3><span class="ar">المتجر أونلاين</span><span class="en" lang="en">The online store</span></h3>
-            <p><span class="ar">نفس الأصناف، نفس الأسعار، نفس المخزون. العميل بيشتري، والطلب بيوصل للكاشير.</span><span class="en" lang="en">The same items, prices and stock. A customer buys, and the order reaches the till.</span></p>
-          </figcaption>
-        </figure>
-
-        <figure class="nx-plate" id="stock">
-          <div class="nx-chrome"><span class="nx-chrome__dots"><i></i><i></i><i></i></span><span class="nx-chrome__url" dir="ltr">nexstore.app/terminal/backoffice/products</span></div>
-          <div class="nx-media">
-            <img class="ar" src="assets/img/app/products-ar.webp" alt="شاشة الأصناف: كل صنف بكميته وسعره وهامشه." width="1600" height="1200" loading="lazy" decoding="async">
-            <img class="en" lang="en" src="assets/img/app/products-en.webp" alt="The items screen: every item with its quantity, price and margin." width="1600" height="1200" loading="lazy" decoding="async">
-          </div>
-          <figcaption class="nx-cap">
-            <p class="nx-cap__no">03</p>
-            <h3><span class="ar">المخزون</span><span class="en" lang="en">Stock</span></h3>
-            <p><span class="ar">الكمية بتتخصم مع البيعة وترجع مع المرتجع، والأصناف اللي تحت الحد الأدنى بتظهر قبل ما تخلص.</span><span class="en" lang="en">The quantity comes off with a sale and back with a return, and low items show up before they run out.</span></p>
-          </figcaption>
         </figure>
       </div>
     </div>
