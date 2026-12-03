@@ -9,3 +9,6 @@ assets/img/app/*.png
 # os / editor
 .DS_Store
 Thumbs.db
+
+debug.html
+templates/

@@ -101,6 +101,7 @@ function applyLang(lang) {
   }
 
   if (film) filmLabel(film.paused);
+  if (tour) showChapter(tourIndex);
 
   try {
     localStorage.setItem(STORE_KEY, lang);
@@ -134,6 +135,40 @@ if (film) {
     calm.addEventListener("change", (event) => {
       if (event.matches) pauseFilm();
     });
+  }
+}
+
+/* the tour: the window beside the chapters changes as a chapter takes the
+   middle of the screen. Without a script the first screen stays up. */
+const tour = document.querySelector("[data-tour]");
+let tourIndex = 0;
+
+function showChapter(index) {
+  if (!tour) return;
+  const chapters = tour.querySelectorAll("[data-chapter]");
+  const shots = tour.querySelectorAll("[data-shot]");
+  const url = tour.querySelector("[data-tour-url]");
+  const chapter = chapters[index];
+  if (!chapter) return;
+  tourIndex = index;
+  chapters.forEach((el, i) => el.classList.toggle("is-on", i === index));
+  shots.forEach((el) => el.classList.toggle("is-on", Number(el.dataset.shot) === index));
+  if (url) {
+    const lang = root.lang === "en" ? "en" : "ar";
+    url.textContent = chapter.getAttribute("data-url-" + lang) || "nexstore.app";
+  }
+}
+
+if (tour) {
+  const chapters = Array.from(tour.querySelectorAll("[data-chapter]"));
+  showChapter(0);
+  if ("IntersectionObserver" in window && chapters.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) showChapter(chapters.indexOf(entry.target));
+      });
+    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+    chapters.forEach((el) => io.observe(el));
   }
 }
 

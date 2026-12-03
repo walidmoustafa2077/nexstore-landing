@@ -7,7 +7,7 @@
 <meta name="description" content="نظام كاشير ومتجر أونلاين لأصحاب المحلات: المخزون والتقارير والحسابات على قاعدة بيانات واحدة، والبيع في الفرع وأونلاين في نفس الوقت.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<meta name="theme-color" content="#0c2340">
+<meta name="theme-color" content="#f7f7f6">
 <link rel="canonical" href="https://walidmoustafa2077.github.io/nexstore-landing/">
 
 <meta property="og:type" content="website">
@@ -41,19 +41,19 @@
 
 <style>
 :root {
-  --p-bg: #fbf9f5; --p-surface: #ffffff; --p-ink: #0c1a2b; --p-muted: #46505e;
-  --p-accent: #1b57f5; --p-accent-ink: #fbf9f5; --p-action: #1b57f5; --p-action-ink: #fbf9f5;
-  --p-inv-bg: #0c2340; --p-inv-surface: #16304f; --p-inv-ink: #fbf9f5; --p-inv-muted: #b6c3d6;
-  --p-inv-accent: #fbf9f5; --p-inv-accent-ink: #0c2340; --p-inv-action: #fbf9f5; --p-inv-action-ink: #0c2340;
+  --p-bg: #f7f7f6; --p-surface: #ffffff; --p-ink: #0b1220; --p-muted: #414a57;
+  --p-accent: #1b57f5; --p-accent-ink: #f7f7f6; --p-action: #1b57f5; --p-action-ink: #f7f7f6;
+  --p-inv-bg: #0b1220; --p-inv-surface: #16213a; --p-inv-ink: #f7f7f6; --p-inv-muted: #b6c3d6;
+  --p-inv-accent: #f7f7f6; --p-inv-accent-ink: #0b1220; --p-inv-action: #f7f7f6; --p-inv-action-ink: #0b1220;
   --font-display: "Instrument Sans", system-ui, sans-serif;
   --font-text: "Instrument Sans", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.028em; --display-tracking-xl: -0.036em;
   --display-stretch: 96%; --ly-scale: 1.04;
-  --paper-2: #f2eee6;
-  --rule: color-mix(in oklab, #0c1a2b 14%, transparent);
+  --paper-2: #eceeef;
+  --ground-bg: #f7f7f6;
+  --rule: color-mix(in oklab, #0b1220 12%, transparent);
 }
-/* the Arabic face takes over when the page reads right to left */
 html[lang="ar"] {
   --font-display: "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-text: "IBM Plex Sans Arabic", system-ui, sans-serif;
@@ -75,35 +75,10 @@ html[lang="ar"] {
     <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>NexStore</a>
 
     <nav class="nav__links" aria-label="أقسام الصفحة">
-      <div class="nav__item">
-        <a class="nav__link" href="#till"><span class="ar">النظام</span><span class="en" lang="en">System</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label"><span class="ar">الكاشير</span><span class="en" lang="en">The counter</span></p>
-              <a href="#till"><span class="ar">شاشة الكاشير</span><span class="en" lang="en">The till screen</span><span><span class="ar">فاتورة تخلص في ثواني</span><span class="en" lang="en">A sale closed in seconds</span></span></a>
-              <a href="#works"><span class="ar">الورديات والدرج</span><span class="en" lang="en">Shifts and drawer</span><span><span class="ar">تقفيل واضح كل يوم</span><span class="en" lang="en">A clean close every day</span></span></a>
-              <a href="#books"><span class="ar">الحسابات</span><span class="en" lang="en">The books</span><span><span class="ar">قيد مع كل فاتورة</span><span class="en" lang="en">An entry with every invoice</span></span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label"><span class="ar">المخزون والمتجر</span><span class="en" lang="en">Stock and store</span></p>
-              <a href="#system"><span class="ar">الطلب الأونلاين</span><span class="en" lang="en">Online orders</span><span><span class="ar">بيوصل على نفس الشاشة</span><span class="en" lang="en">It lands on the same screen</span></span></a>
-              <a href="#works"><span class="ar">المخزون والمشتريات</span><span class="en" lang="en">Stock and purchasing</span><span><span class="ar">كمية واحدة للاتنين</span><span class="en" lang="en">One quantity for both</span></span></a>
-              <a href="#start"><span class="ar">التحويل بين الفروع</span><span class="en" lang="en">Branch transfers</span><span><span class="ar">تنقل بضاعة من شاشة واحدة</span><span class="en" lang="en">Move stock from one screen</span></span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#books">
-              <div class="panel">
-                <img class="ar frame__img" src="assets/img/app/reports-ar.webp" alt="" width="1600" height="1200" loading="lazy">
-                <img class="en frame__img" lang="en" src="assets/img/app/reports-en.webp" alt="" width="1600" height="1200" loading="lazy">
-              </div>
-              <span class="t-card"><span class="ar">التقارير جاهزة آخر اليوم</span><span class="en" lang="en">Reports ready at closing</span></span>
-              <span class="t-small muted"><span class="ar">شوف الأرقام بتتحرك مع الشغل</span><span class="en" lang="en">Watch the numbers move with the work</span></span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#works"><span class="ar">المميزات</span><span class="en" lang="en">Features</span></a></div>
+      <div class="nav__item"><a class="nav__link" href="#screens"><span class="ar">الشاشات</span><span class="en" lang="en">Screens</span></a></div>
+      <div class="nav__item"><a class="nav__link" href="#film"><span class="ar">التسجيل</span><span class="en" lang="en">Film</span></a></div>
       <div class="nav__item"><a class="nav__link" href="#books"><span class="ar">الحسابات</span><span class="en" lang="en">Books</span></a></div>
+      <div class="nav__item"><a class="nav__link" href="#start"><span class="ar">البداية</span><span class="en" lang="en">Start</span></a></div>
       <div class="nav__item"><a class="nav__link" href="#faq"><span class="ar">الأسئلة</span><span class="en" lang="en">FAQ</span></a></div>
     </nav>
 
@@ -119,23 +94,24 @@ html[lang="ar"] {
 
 <main id="top">
 
-  <!-- 1 · HERO · collage: the promise on span-5, the real till from column 7 out, cut at the right edge -->
+  <!-- 1 · HERO · Collage: the words on one side, the real till window on the
+       other, running past the frame edge with one result card over its corner -->
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text grid hero__grid">
-        <div class="hero__text span-4">
-          <p class="nx-super"><span class="ar">نظام كاشير · متجر أونلاين · فرع أو أكتر</span><span class="en" lang="en">POS · online store · one branch or many</span></p>
+        <div class="hero__text span-5">
+          <p class="nx-super"><span class="ar">نظام كاشير · متجر أونلاين</span><span class="en" lang="en">POS · online store</span></p>
           <h1 id="hero-h"><span class="ar">كاشير ومتجر أونلاين في نظام واحد</span><span class="en" lang="en">A till and an online store in one system</span></h1>
           <p class="hero__lead"><span class="ar">تبيع في المحل، والصنف بيتخصم من المتجر في نفس اللحظة، لأن الاتنين على قاعدة بيانات واحدة. مصمّم لأصحاب المحلات اللي زهقوا يعدّوا نفس الصنف مرتين.</span><span class="en" lang="en">Sell at the counter and the same item leaves the online store at that moment · both sit on one database. Made for shop owners who are done counting the same stock twice.</span></p>
           <div class="btn-row">
             <a class="btn btn--primary" href="https://wa.me/201000000000" data-wa><span class="ar">كلّمنا على واتساب</span><span class="en" lang="en">Message us on WhatsApp</span></a>
-            <a class="btn btn--secondary" href="#till"><span class="ar">شوف النظام</span><span class="en" lang="en">See the system</span></a>
+            <a class="btn btn--secondary" href="#screens"><span class="ar">شوف الشاشات</span><span class="en" lang="en">See the screens</span></a>
           </div>
           <p class="hero__proof"><span class="ar">فاتورة الكاشير وتقرير اليوم والطلب الأونلاين: 3 حاجات في نفس المكان.</span><span class="en" lang="en">The counter receipt, the day's report and the online order: 3 things in one place.</span></p>
         </div>
 
-        <div class="hero__art span-8 start-5" role="img" aria-label="شاشة الكاشير في NexStore: سلة فيها ثلاثة أصناف وإجمالي 28,049 ج.م، وجنبها شبكة أصناف بأسعارها. / The NexStore till: a three-item cart with a 28,049 EGP total beside the product grid and its prices.">
-          <div class="ly-piece ly-piece--main nx-plate nx-plate--hero nx-plate--win" aria-hidden="true">
+        <div class="hero__art span-6 start-7 nx-art" role="img" aria-label="شاشة الكاشير في NexStore: سلة فيها ثلاثة أصناف بإجمالي 28,049 ج.م، وبطاقة صغيرة تعرض نفس الفاتورة. / The NexStore till: a three-item cart totalling 28,049 EGP, with a small card showing the same sale.">
+          <figure class="ly-piece ly-piece--main nx-win" aria-hidden="true">
             <div class="nx-chrome">
               <span class="nx-chrome__dots"><i></i><i></i><i></i></span>
               <span class="nx-chrome__url" dir="ltr">nexstore.app/terminal/pos-cashier</span>
@@ -144,31 +120,87 @@ html[lang="ar"] {
               <img class="ar" src="assets/img/app/pos-ar.webp" alt="" width="1600" height="1200" fetchpriority="high" decoding="async">
               <img class="en" lang="en" src="assets/img/app/pos-en.webp" alt="" width="1600" height="1200" fetchpriority="high" decoding="async">
             </div>
+          </figure>
+
+          <div class="ly-piece nx-float" aria-hidden="true">
+            <p class="nx-float__kicker"><span class="ar">آخر فاتورة</span><span class="en" lang="en">Last sale</span></p>
+            <p class="nx-float__value"><span class="ar">28,049 ج.م</span><span class="en" lang="en">28,049 EGP</span></p>
+            <div class="nx-float__row"><span class="ar">3 أصناف</span><span class="en" lang="en">3 items</span><span class="nx-live"><i></i><span class="ar">مخزون واحد</span><span class="en" lang="en">one stock</span></span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2 · THE TILL · the real cashier screen, recorded on the demo store -->
-  <section class="section" id="till" aria-labelledby="till-h">
+  <!-- 2 · THE SCREENS · the three surfaces of the system, side by side -->
+  <section class="section nx-screens" id="screens" aria-labelledby="screens-h">
+    <div class="wrap">
+      <div class="nx-head">
+        <div>
+          <p class="nx-super"><span class="ar">الشاشات</span><span class="en" lang="en">The screens</span></p>
+          <h2 id="screens-h"><span class="ar">ثلاث شاشات، نظام واحد</span><span class="en" lang="en">Three screens, one system</span></h2>
+        </div>
+        <p class="nx-head__note"><span class="ar">كل الشاشات دي من متجر تجريبي شغّال، مش رسومات.</span><span class="en" lang="en">Every screen here is a running demo store, not a mock-up.</span></p>
+      </div>
+
+      <div class="nx-screens__grid fill">
+        <figure class="nx-plate" id="counter">
+          <div class="nx-chrome"><span class="nx-chrome__dots"><i></i><i></i><i></i></span><span class="nx-chrome__url" dir="ltr">nexstore.app/terminal/pos-cashier</span></div>
+          <div class="nx-media">
+            <img class="ar" src="assets/img/app/pos-ar.webp" alt="شاشة الكاشير: سلة فيها ثلاثة أصناف وإجمالي 28,049 ج.م." width="1600" height="1200" loading="lazy" decoding="async">
+            <img class="en" lang="en" src="assets/img/app/pos-en.webp" alt="The till: a three-item cart totalling 28,049 EGP." width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="nx-cap">
+            <p class="nx-cap__no">01</p>
+            <h3><span class="ar">الكاشير</span><span class="en" lang="en">The till</span></h3>
+            <p><span class="ar">بحث بالباركود، خصم بضغطة، والطباعة على طول. كل دفعة في الوردية وتقرير اليوم.</span><span class="en" lang="en">Barcode search, a one-press discount, print right away. Every payment lands in the shift and the day's report.</span></p>
+          </figcaption>
+        </figure>
+
+        <figure class="nx-plate" id="store">
+          <div class="nx-chrome"><span class="nx-chrome__dots"><i></i><i></i><i></i></span><span class="nx-chrome__url" dir="ltr">nexstore.app</span></div>
+          <div class="nx-media">
+            <img class="ar" src="assets/img/app/store-home-ar.webp" alt="المتجر أونلاين: منتج في المقدمة بسعره وقائمة الأقسام." width="1600" height="1200" loading="lazy" decoding="async">
+            <img class="en" lang="en" src="assets/img/app/store-home-en.webp" alt="The online store: a featured product with its price and the category list." width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="nx-cap">
+            <p class="nx-cap__no">02</p>
+            <h3><span class="ar">المتجر أونلاين</span><span class="en" lang="en">The online store</span></h3>
+            <p><span class="ar">نفس الأصناف، نفس الأسعار، نفس المخزون. العميل بيشتري، والطلب بيوصل للكاشير.</span><span class="en" lang="en">The same items, prices and stock. A customer buys, and the order reaches the till.</span></p>
+          </figcaption>
+        </figure>
+
+        <figure class="nx-plate" id="stock">
+          <div class="nx-chrome"><span class="nx-chrome__dots"><i></i><i></i><i></i></span><span class="nx-chrome__url" dir="ltr">nexstore.app/terminal/backoffice/products</span></div>
+          <div class="nx-media">
+            <img class="ar" src="assets/img/app/products-ar.webp" alt="شاشة الأصناف: كل صنف بكميته وسعره وهامشه." width="1600" height="1200" loading="lazy" decoding="async">
+            <img class="en" lang="en" src="assets/img/app/products-en.webp" alt="The items screen: every item with its quantity, price and margin." width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="nx-cap">
+            <p class="nx-cap__no">03</p>
+            <h3><span class="ar">المخزون</span><span class="en" lang="en">Stock</span></h3>
+            <p><span class="ar">الكمية بتتخصم مع البيعة وترجع مع المرتجع، والأصناف اللي تحت الحد الأدنى بتظهر قبل ما تخلص.</span><span class="en" lang="en">The quantity comes off with a sale and back with a return, and low items show up before they run out.</span></p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · THE FILM · the till ringing a sale, recorded on the demo store -->
+  <section class="section" id="film" aria-labelledby="film-h">
     <div class="wrap">
       <div class="grid fill nx-split">
         <div class="span-4">
-          <p class="nx-super"><span class="ar">الكاشير</span><span class="en" lang="en">The counter</span></p>
-          <h2 id="till-h"><span class="ar">من أول ما تفتح الوردية لحد ما تقفل الدرج</span><span class="en" lang="en">From opening the shift to closing the drawer</span></h2>
+          <p class="nx-super"><span class="ar">التسجيل</span><span class="en" lang="en">The recording</span></p>
+          <h2 id="film-h"><span class="ar">فاتورة كاملة في أقل من عشر ثواني</span><span class="en" lang="en">A whole sale in under ten seconds</span></h2>
           <ul class="nx-points">
             <li>
-              <h3><span class="ar">فاتورة في ثواني</span><span class="en" lang="en">A sale closed in seconds</span></h3>
-              <p><span class="ar">بحث بالباركود، خصم بضغطة، والفاتورة تتطبع على طول.</span><span class="en" lang="en">Search by barcode, discount in one press, print the invoice right away.</span></p>
+              <h3><span class="ar">ثلاث أصناف وسلة</span><span class="en" lang="en">Three items, one cart</span></h3>
+              <p><span class="ar">الأسعار والكميات بتتحدّث مع كل ضغطة، والإجمالي قدام الكاشير.</span><span class="en" lang="en">Prices and quantities move with every press, the total in front of the cashier.</span></p>
             </li>
             <li>
-              <h3><span class="ar">الوردية والدرج</span><span class="en" lang="en">Shift and drawer</span></h3>
-              <p><span class="ar">تفتح الوردية، تسجّل المصروف، وتقفل الدرج والفرق واضح قدامك.</span><span class="en" lang="en">Open the shift, log the expense, close the drawer with the difference in plain sight.</span></p>
-            </li>
-            <li>
-              <h3><span class="ar">الدفع اللي العميل بيحبه</span><span class="en" lang="en">The payment the customer picks</span></h3>
-              <p><span class="ar">نقدي أو محفظة، وكل دفعة بتتسجل في الوردية وتقرير اليوم.</span><span class="en" lang="en">Cash or wallet: every payment lands in the shift and the day's report.</span></p>
+              <h3><span class="ar">الدفع في نفس الشاشة</span><span class="en" lang="en">Payment on the same screen</span></h3>
+              <p><span class="ar">نقدي أو محفظة، والمبلغ المطلوب بيتحسب لوحده.</span><span class="en" lang="en">Cash or wallet, and the amount due is worked out for you.</span></p>
             </li>
           </ul>
         </div>
@@ -180,34 +212,6 @@ html[lang="ar"] {
             </video>
           </div>
         </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 · THE STORE · the storefront that shares the same stock -->
-  <section class="section" id="system" aria-labelledby="system-h">
-    <div class="wrap">
-      <div class="grid fill nx-split">
-        <div class="span-4 start-9 nx-lede">
-          <p class="nx-super"><span class="ar">المتجر أونلاين</span><span class="en" lang="en">The online store</span></p>
-          <h2 id="system-h"><span class="ar">الطلب الأونلاين بيوصل للكاشير قبل ما يبرد</span><span class="en" lang="en">An online order reaches the counter before it goes cold</span></h2>
-          <p class="t-lead"><span class="ar">نفس الأصناف، نفس الأسعار، نفس المخزون. العميل بيشتري من المتجر، والكاشير بيشوف الطلب ويخصم الكمية من نفس الشاشة.</span><span class="en" lang="en">The same items, the same prices, the same stock. A customer buys on the store, and the cashier sees the order and takes the quantity off from the same screen.</span></p>
-          <ul class="nx-inline">
-            <li><span class="ar">المخزون بيتحدّث مع كل بيعة، في الفرع أو أونلاين.</span><span class="en" lang="en">Stock moves with every sale, in the branch or online.</span></li>
-            <li><span class="ar">الدفع بالكارت أو المحفظة، والتحصيل في تقرير اليوم.</span><span class="en" lang="en">Card or wallet payment, and the capture in the day's report.</span></li>
-            <li><span class="ar">الأصناف اللي خلصت بتظهر إنها خلصت في الاتنين.</span><span class="en" lang="en">Items that ran out show as out in both.</span></li>
-          </ul>
-        </div>
-        <div class="span-8 start-1 nx-plate" role="img" aria-label="واجهة المتجر أونلاين في NexStore: شريط علوي وهدير وبحث وأقسام، وفي المقدمة منتج بصورته وسعره. / The NexStore storefront: utility bar, header, search and categories, with a product and its price up front.">
-          <div class="nx-chrome" aria-hidden="true">
-            <span class="nx-chrome__dots"><i></i><i></i><i></i></span>
-            <span class="nx-chrome__url" dir="ltr">nexstore.app</span>
-          </div>
-          <div class="nx-media" aria-hidden="true">
-            <img class="ar" src="assets/img/app/store-home-ar.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
-            <img class="en" lang="en" src="assets/img/app/store-home-en.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -237,44 +241,7 @@ html[lang="ar"] {
     </div>
   </section>
 
-  <!-- 5 · A SHOP DAY · four capabilities beside the real inventory screen -->
-  <section class="section" id="works" aria-labelledby="works-h">
-    <div class="wrap">
-      <div class="grid fill nx-split">
-        <div class="span-4">
-          <p class="nx-super"><span class="ar">يوم شغل عادي</span><span class="en" lang="en">A normal shop day</span></p>
-          <h2 id="works-h"><span class="ar">كل حاجة بتحصل في يوم شغل عادي</span><span class="en" lang="en">Everything a normal shop day is made of</span></h2>
-          <p class="t-lead"><span class="ar">من أول ما تفتح الوردية لحد ما تقفل الدرج، والشغل كله في نظام واحد.</span><span class="en" lang="en">From opening the shift to closing the drawer · one system, one place for the tools you reach for.</span></p>
-          <ul class="nx-points">
-          <li>
-            <h3><span class="ar">كاشير بيخلّص الطابور</span><span class="en" lang="en">A till that clears the queue</span></h3>
-            <p><span class="ar">بحث بالباركود، خصم بضغطة، وطباعة الفاتورة على طول.</span><span class="en" lang="en">Search by barcode, discount in one press, print the invoice right away.</span></p>
-          </li>
-          <li>
-            <h3><span class="ar">مخزون ومشتريات في مكان واحد</span><span class="en" lang="en">Stock and purchasing in one place</span></h3>
-            <p><span class="ar">الكميات بتتحدّث مع كل بيعة، وطلب المورد بيتسجل بنفس الطريقة.</span><span class="en" lang="en">Quantities move with every sale, and a supplier order is logged the same way.</span></p>
-          </li>
-          <li>
-            <h3><span class="ar">ورديات ودرج محدش بيتلخبط فيه</span><span class="en" lang="en">Shifts and a drawer nobody argues about</span></h3>
-            <p><span class="ar">تفتح الوردية، تسجّل المصروف، وتقفل الدرج والفرق واضح قدامك.</span><span class="en" lang="en">Open the shift, log the expense, close the drawer with the difference in plain sight.</span></p>
-          </li>
-          <li>
-            <h3><span class="ar">تقارير جاهزة آخر اليوم</span><span class="en" lang="en">Reports ready at closing time</span></h3>
-            <p><span class="ar">مبيعات ومرتجعات ومخزون ناقص، من غير ما تفتح Excel.</span><span class="en" lang="en">Sales, returns and stock that ran low, without opening a spreadsheet.</span></p>
-          </li>
-        </ul>
-        </div>
-        <div class="span-8 start-5 nx-plate" role="img" aria-label="شاشة المنتجات والمخزون في NexStore: 83 صنف، وقيمة مخزون، وأربعة أصناف تحت الحد الأدنى، وصفوف بأرصدة وهامش وحالة. / The NexStore inventory screen: 83 items, stock value, four items below the minimum, and rows with balances, margin and status.">
-          <div class="nx-media" aria-hidden="true">
-            <img class="ar" src="assets/img/app/products-ar.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
-            <img class="en" lang="en" src="assets/img/app/products-en.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 · THE IDEA · the dealt moment: the sentence inks itself as the page scrolls -->
+  <!-- 5 · THE IDEA · the dealt moment: the sentence inks itself as the page scrolls -->
   <section class="section statement" id="one" data-moment="word-highlight" aria-label="الفكرة كلها · The whole idea">
     <div class="wrap">
       <p class="t-label"><span class="ar">الفكرة كلها</span><span class="en" lang="en">The whole idea</span></p>
@@ -283,7 +250,7 @@ html[lang="ar"] {
     </div>
   </section>
 
-  <!-- 7 · START · three steps beside the real overview -->
+  <!-- 6 · START · three steps beside the real overview -->
   <section class="section" id="start" aria-labelledby="start-h">
     <div class="wrap">
       <div class="grid fill nx-split">
@@ -319,7 +286,7 @@ html[lang="ar"] {
     </div>
   </section>
 
-  <!-- 8 · FAQ · native details, one open at a time is the reader's choice -->
+  <!-- 7 · FAQ · native details, one open at a time is the reader's choice -->
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="section-head">
@@ -376,11 +343,11 @@ html[lang="ar"] {
           <p class="footer__lede"><span class="ar">كاشير ومتجر أونلاين ومخزون وحسابات: نظام واحد لمحل واحد أو أكتر.</span><span class="en" lang="en">Till, online store, stock and books: one system for one shop or several.</span></p>
         </div>
         <div class="span-2 footer__col">
-          <h3><span class="ar">النظام</span><span class="en" lang="en">System</span></h3>
+          <h3><span class="ar">الشاشات</span><span class="en" lang="en">The screens</span></h3>
           <ul>
-            <li><a href="#till"><span class="ar">الكاشير</span><span class="en" lang="en">The till</span></a></li>
-            <li><a href="#system"><span class="ar">المتجر أونلاين</span><span class="en" lang="en">Online store</span></a></li>
-            <li><a href="#books"><span class="ar">الحسابات</span><span class="en" lang="en">The books</span></a></li>
+            <li><a href="#counter"><span class="ar">الكاشير</span><span class="en" lang="en">The till</span></a></li>
+            <li><a href="#store"><span class="ar">المتجر أونلاين</span><span class="en" lang="en">Online store</span></a></li>
+            <li><a href="#stock"><span class="ar">المخزون</span><span class="en" lang="en">Stock</span></a></li>
           </ul>
         </div>
         <div class="span-2 footer__col">
@@ -394,7 +361,7 @@ html[lang="ar"] {
           <h3><span class="ar">تواصل</span><span class="en" lang="en">Talk to us</span></h3>
           <ul>
             <li><a href="https://wa.me/201000000000" data-wa><span class="ar">واتساب</span><span class="en" lang="en">WhatsApp</span></a></li>
-            <li><a href="#faq"><span class="ar">أسئلة قبل ما تبدأ</span><span class="en" lang="en">Questions before you start</span></a></li>
+            <li><a href="#books"><span class="ar">الحسابات والتقارير</span><span class="en" lang="en">Books and reports</span></a></li>
           </ul>
         </div>
       </div>
